@@ -484,8 +484,7 @@ main { display: flex; flex-direction: column; }
   padding: 14px;
   background: rgba(255,255,255,0.025);
 }
-.brief-item strong { display: block; font-size: 0.92rem; }
-.brief-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.82rem; }
+.brief-item strong { display: block; font-size: 0.92rem; color: rgba(237,242,251,0.92); }
 
 .package-layout {
   display: grid;
@@ -902,12 +901,10 @@ tbody tr:hover {
             <div class="section-kicker">Benchmark Overview</div>
             <h2 class="section-title">测评任务简述</h2>
           </div>
-          <p class="section-desc">这里只保留必要背景：CryptoBench-SC 用一组可验证任务观察 Agent 是否能完成真实对称密码分析工作流。</p>
         </div>
         <div class="benchmark-brief reveal">
           <div class="brief-panel">
             <div class="brief-title">当前启用五类任务</div>
-            <p class="brief-copy">当前排行榜启用五类任务，覆盖结构理解、攻击还原、方案规划、工具实现与失败修复。</p>
             <div class="brief-tags">
               <span class="brief-tag">T1 结构理解</span>
               <span class="brief-tag">T2 攻击还原</span>
@@ -918,9 +915,9 @@ tbody tr:hover {
           </div>
           <div class="brief-panel">
             <div class="brief-list">
-              <div class="brief-item"><strong>问题范围</strong><span>以分组密码差分与线性分析为核心，少量扩展题用于观察泛化能力。</span></div>
-              <div class="brief-item"><strong>评分方式</strong><span>优先使用 schema、一致性检查、可执行 oracle 和证据边界检查。</span></div>
-              <div class="brief-item"><strong>展示重点</strong><span>排行榜、分项得分、稳定性和失效模式，而不是论文流程本身。</span></div>
+              <div class="brief-item"><strong>差分 / 线性分析</strong></div>
+              <div class="brief-item"><strong>自动验证评分</strong></div>
+              <div class="brief-item"><strong>排行榜与分项能力</strong></div>
             </div>
           </div>
         </div>
@@ -934,7 +931,6 @@ tbody tr:hover {
             <div class="section-kicker">Leaderboard</div>
             <h2 class="section-title">模型测评排行榜</h2>
           </div>
-          <p class="section-desc">展示被测系统在五类任务上的综合表现与分项能力。</p>
         </div>
         <div class="leaderboard-shell reveal">
           <table>
@@ -985,7 +981,6 @@ tbody tr:hover {
             <div class="section-kicker">Analysis Framework</div>
             <h2 class="section-title">核心分析视角</h2>
           </div>
-          <p class="section-desc">从任务能力、过程质量、工具收益、保真风险、可靠性和人类基线六个维度观察模型表现。</p>
         </div>
         <div class="analysis-grid">
           <div class="chart-panel reveal"><canvas id="radarChart" width="500" height="500"></canvas></div>
