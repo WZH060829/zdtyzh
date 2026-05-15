@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>CryptoBench-SC — 对称密码分析智能体基准</title>
+<title>CryptoBench — Cryptanalysis Agent Benchmark Platform</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -558,9 +558,6 @@ main { display: flex; flex-direction: column; }
   filter: grayscale(0) saturate(1.4) brightness(1.02);
   transform: scale(1.04);
 }
-<<<<<<< Updated upstream
-.brief-item strong { display: block; font-size: 0.92rem; color: rgba(237,242,251,0.92); }
-=======
 .space-card > * { position: relative; z-index: 1; }
 .space-card:nth-child(1) { --space-art: url("series-elegant-ribbons.png"); }
 .space-card:nth-child(2) { --space-art: url("crypto-sbox-card.png"); }
@@ -590,7 +587,6 @@ main { display: flex; flex-direction: column; }
 .space-bar { grid-column: 2 / 4; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
 .space-fill { width: var(--w); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
 .space-link { display: inline-flex; margin-top: 20px; color: rgba(237,242,251,0.86); font-size: 0.84rem; font-weight: 800; }
->>>>>>> Stashed changes
 
 .package-layout {
   display: grid;
@@ -2007,6 +2003,516 @@ body {
   margin-top: 4px;
 }
 
+.compare-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 18px;
+}
+
+.compare-panel, .report-panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016) 54%, rgba(0,0,0,0.18)),
+    rgba(10,13,20,0.74);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.compare-head, .report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare-head h3, .report-head h3 {
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.compare-head span, .report-head span {
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+  font-size: 0.82rem;
+}
+
+.compare-mode {
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(95,150,255,0.30);
+  border-radius: 999px;
+  color: #9cc0ff;
+  background: rgba(95,150,255,0.10);
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.compare-selected {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.compare-model {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.018);
+}
+
+.compare-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(95,150,255,0.18);
+  color: #9cc0ff;
+  font-weight: 900;
+}
+
+.compare-name {
+  color: var(--text);
+  font-weight: 820;
+}
+
+.compare-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.compare-score {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.compare-bars {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 22px;
+}
+
+.compare-bar-row {
+  display: grid;
+  grid-template-columns: 108px 1fr 58px;
+  align-items: center;
+  gap: 14px;
+}
+
+.compare-bar-row strong {
+  color: var(--text);
+  font-size: 0.84rem;
+}
+
+.compare-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.compare-fill {
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  box-shadow: 0 0 24px rgba(95,150,255,0.35);
+}
+
+.compare-bar-row span {
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+.compare-table {
+  margin: 0 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.compare-table-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 0.7fr);
+  gap: 1px;
+  background: var(--line);
+}
+
+.compare-table-row > div {
+  padding: 12px;
+  background: rgba(6,9,16,0.92);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.compare-table-row.heading > div {
+  color: var(--faint);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.compare-table-row > div:not(:first-child) {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-weight: 800;
+}
+
+.reports-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 18px;
+}
+
+.queue-list {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.queue-row {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.018);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 18px rgba(95,150,255,0.70);
+}
+
+.status-dot.done {
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(155,231,193,0.55);
+}
+
+.status-dot.warn {
+  background: var(--amber);
+  box-shadow: 0 0 18px rgba(245,193,108,0.55);
+}
+
+.queue-name {
+  color: var(--text);
+  font-weight: 820;
+}
+
+.queue-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.queue-score {
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-weight: 900;
+}
+
+.report-body {
+  padding: 20px;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.report-stat {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.018);
+}
+
+.report-stat strong {
+  display: block;
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 1.08rem;
+}
+
+.report-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 4px;
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.artifact-card {
+  min-height: 96px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(95,150,255,0.12), transparent 30%),
+    rgba(255,255,255,0.018);
+}
+
+.artifact-card strong {
+  display: block;
+  color: var(--text);
+}
+
+.artifact-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+
+.evaluation-console {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.018) 54%, rgba(0,0,0,0.18)),
+    rgba(10,13,20,0.74);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.eval-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,0.018);
+}
+
+.eval-tab {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.eval-tab.active {
+  color: #07101d;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.eval-workspace {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 0;
+}
+
+.eval-left {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+}
+
+.eval-left h3 {
+  font-size: clamp(1.45rem, 2.8vw, 2.6rem);
+  line-height: 1.08;
+}
+
+.eval-left p {
+  color: var(--muted);
+  margin-top: 16px;
+  font-size: 0.98rem;
+}
+
+.eval-run-modes {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.eval-run-mode {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.02);
+}
+
+.eval-run-mode strong {
+  color: var(--text);
+}
+
+.eval-run-mode span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.eval-badge {
+  color: var(--blue);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.eval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.eval-action {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.eval-action.primary {
+  background: var(--text);
+  color: #07101d;
+  border-color: var(--text);
+}
+
+.eval-right {
+  padding: 24px;
+}
+
+.eval-pipeline {
+  display: grid;
+  gap: 12px;
+}
+
+.eval-step-card {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.018);
+}
+
+.eval-step-num {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--blue);
+  background: rgba(95,150,255,0.12);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-weight: 900;
+}
+
+.eval-step-title {
+  color: var(--text);
+  font-weight: 820;
+}
+
+.eval-step-desc {
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 0.84rem;
+}
+
+.eval-step-status {
+  color: var(--faint);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.74rem;
+}
+
+.eval-terminal {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(2,4,9,0.72);
+  overflow: hidden;
+}
+
+.terminal-head {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal-head span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.terminal-body {
+  padding: 14px;
+  color: #cbd5e1;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.eval-output {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.eval-output-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.018);
+}
+
+.eval-output-card strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.eval-output-card span {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 0.76rem;
+}
+
 .leaderboard-shell, .chart-panel, .legend-panel, .problem-card, .insight-card {
   background:
     linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.018) 54%, rgba(0,0,0,0.18)),
@@ -2082,6 +2588,22 @@ tbody tr:hover {
   .task-strip {
     grid-template-columns: repeat(2, 1fr);
   }
+  .compare-layout, .reports-layout {
+    grid-template-columns: 1fr;
+  }
+  .report-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .eval-workspace {
+    grid-template-columns: 1fr;
+  }
+  .eval-left {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .eval-output {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
@@ -2097,6 +2619,24 @@ tbody tr:hover {
   .task-strip {
     grid-template-columns: 1fr;
   }
+  .compare-model, .compare-bar-row, .queue-row {
+    grid-template-columns: 1fr;
+  }
+  .compare-table {
+    overflow-x: auto;
+  }
+  .compare-table-row {
+    min-width: 560px;
+  }
+  .report-summary, .artifact-grid {
+    grid-template-columns: 1fr;
+  }
+  .eval-run-mode, .eval-step-card {
+    grid-template-columns: 1fr;
+  }
+  .eval-output {
+    grid-template-columns: 1fr;
+  }
   .results-search {
     min-width: 0;
     width: 100%;
@@ -2108,21 +2648,21 @@ tbody tr:hover {
 <div class="page">
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark"><img src="logo.png" alt="CryptoBench-SC"></span>
-        <span>CryptoBench-SC</span>
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><img src="logo.png" alt="CryptoBench"></span>
+        <span>CryptoBench</span>
       </a>
       <ul class="nav-links">
-        <li><a class="nav-link" href="#tasks"><span class="nav-icon">◆</span>Models</a></li>
-        <li><a class="nav-link" href="#"><span class="nav-icon">▣</span>Datasets</a></li>
-        <li><a class="nav-link" href="#analysis"><span class="nav-icon">▦</span>Tasks</a></li>
-        <li><a class="nav-link" href="#"><span class="nav-icon">●</span>Artifacts <span class="nav-new">NEW</span></a></li>
-        <li><a class="nav-link" href="#"><span class="nav-icon">▰</span>Docs</a></li>
-        <li><a class="nav-link" href="#">Paper</a></li>
+        <li><a class="nav-link" href="models.html"><span class="nav-icon">◆</span>Models</a></li>
+        <li><a class="nav-link" href="sc-track.html"><span class="nav-icon">▦</span>SC Track</a></li>
+        <li><a class="nav-link" href="compare.html"><span class="nav-icon">◇</span>Compare</a></li>
+        <li><a class="nav-link" href="evaluation.html"><span class="nav-icon">●</span>Evaluation</a></li>
+        <li><a class="nav-link" href="reports.html"><span class="nav-icon">▣</span>Reports</a></li>
+        <li><a class="nav-link" href="analysis.html"><span class="nav-icon">◈</span>Analysis</a></li>
+        <li><a class="nav-link" href="docs.html"><span class="nav-icon">▰</span>Docs</a></li>
+        <li><a class="nav-link" href="CryptoBench_SC_Chinese_Paper_Revised_Method.pdf">Paper</a></li>
+        <li><a class="nav-link" href="https://github.com/lizhuoda01-glitch/benchmark-website">GitHub</a></li>
         <li><span class="nav-menu-icon">⌄≡</span></li>
-        <li><span class="nav-separator"></span></li>
-        <li><a class="nav-link" href="#">Log In</a></li>
-        <li><a class="nav-link nav-cta" href="#">Submit Result</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
         <span></span><span></span><span></span>
@@ -2131,34 +2671,39 @@ tbody tr:hover {
   </nav>
   <div class="mobile-nav-overlay" id="mobileNav">
     <ul class="mobile-nav-links">
-      <li><a href="#tasks" data-nav-close>Models</a></li>
-      <li><a href="#" data-nav-close>Datasets</a></li>
-      <li><a href="#analysis" data-nav-close>Tasks</a></li>
-      <li><a href="#" data-nav-close>Artifacts</a></li>
-      <li><a href="#" data-nav-close>Docs</a></li>
-      <li><a href="#" data-nav-close>Paper</a></li>
-      <li><a href="#" data-nav-close>Submit Result</a></li>
+      <li><a href="models.html" data-nav-close>Models</a></li>
+      <li><a href="sc-track.html" data-nav-close>SC Track</a></li>
+      <li><a href="compare.html" data-nav-close>Compare</a></li>
+      <li><a href="evaluation.html" data-nav-close>Evaluation</a></li>
+      <li><a href="reports.html" data-nav-close>Reports</a></li>
+      <li><a href="analysis.html" data-nav-close>Analysis</a></li>
+      <li><a href="docs.html" data-nav-close>Docs</a></li>
+      <li><a href="CryptoBench_SC_Chinese_Paper_Revised_Method.pdf" data-nav-close>Paper</a></li>
+      <li><a href="https://github.com/lizhuoda01-glitch/benchmark-website" data-nav-close>GitHub</a></li>
     </ul>
   </div>
+
 
   <header class="hero">
     <div class="container">
       <div class="hero-shell">
         <div class="hero-content">
-          <div class="eyebrow">NSS Lab · Xidian University</div>
-          <h1>CryptoBench-SC<br>Agent Leaderboards</h1>
-          <div class="hero-affiliation">Evaluating Cryptanalysis Agents on Symmetric-Cipher Research Workflows</div>
+          <div class="eyebrow">NSS Lab · Xidian University · Cryptanalysis Benchmark Platform</div>
+          <h1>CryptoBench</h1>
+          <div class="hero-affiliation">Agent Leaderboards for Cryptanalysis Workflows</div>
           <div class="hero-authors">NSS 实验室 · 西安电子科技大学</div>
-          <p class="hero-copy">Browse model and agent performance across structured understanding, attack recovery, planning, executable verification, and diagnosis tasks.</p>
+          <p class="hero-copy">CryptoBench is a cryptanalysis benchmark platform for evaluating whether large-model agents can complete verifiable research workflows. CryptoBench-SC is the first public track, focused on symmetric-cipher analysis.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#tasks">Start exploring</a>
-            <a class="btn btn-secondary" href="#analysis">Analysis</a>
-            <a class="btn btn-secondary" href="#" aria-label="Paper">Paper</a>
-            <a class="btn btn-secondary" href="#" aria-label="GitHub">GitHub</a>
+            <a class="btn btn-primary" href="models.html">Start exploring</a>
+            <a class="btn btn-secondary" href="compare.html">Compare models</a>
+            <a class="btn btn-secondary" href="evaluation.html">How to evaluate</a>
+            <a class="btn btn-secondary" href="analysis.html">Analysis</a>
+            <a class="btn btn-secondary" href="CryptoBench_SC_Chinese_Paper_Revised_Method.pdf" aria-label="Paper">Paper</a>
+            <a class="btn btn-secondary" href="https://github.com/lizhuoda01-glitch/benchmark-website" aria-label="GitHub">GitHub</a>
           </div>
           <div class="hero-metrics" aria-label="benchmark metrics">
             <div class="metric"><div class="metric-value">82.7</div><div class="metric-label">最高综合分</div></div>
-            <div class="metric"><div class="metric-value">5</div><div class="metric-label">测评维度</div></div>
+            <div class="metric"><div class="metric-value">SC</div><div class="metric-label">当前开放 Track</div></div>
             <div class="metric"><div class="metric-value">4x</div><div class="metric-label">独立重复运行</div></div>
             <div class="metric"><div class="metric-value">30m</div><div class="metric-label">单题预算</div></div>
           </div>
@@ -2185,268 +2730,46 @@ tbody tr:hover {
   </header>
 
   <main>
-    <section class="section alt" id="tasks">
-      <div class="bench-browser">
-        <aside class="bench-sidebar reveal" aria-label="filters">
-          <div class="side-tabs">
-            <span class="side-tab active">Main</span>
-            <span class="side-tab">Tasks</span>
-            <span class="side-tab">Backends</span>
-            <span class="side-tab">Languages</span>
-            <span class="side-tab">Licenses</span>
-            <span class="side-tab">Other</span>
-          </div>
-<<<<<<< Updated upstream
-        </div>
-        <div class="benchmark-brief reveal">
-          <div class="brief-panel">
-            <div class="brief-title">当前启用五类任务</div>
-            <div class="brief-tags">
-              <span class="brief-tag">T1 结构理解</span>
-              <span class="brief-tag">T2 攻击还原</span>
-              <span class="brief-tag">T3 方案规划</span>
-              <span class="brief-tag">T4 实现验证</span>
-              <span class="brief-tag">T5 失败修复</span>
-            </div>
-          </div>
-          <div class="brief-panel">
-            <div class="brief-list">
-              <div class="brief-item"><strong>差分 / 线性分析</strong></div>
-              <div class="brief-item"><strong>自动验证评分</strong></div>
-              <div class="brief-item"><strong>排行榜与分项能力</strong></div>
-=======
-          <div class="filter-group">
-            <div class="filter-title">Tasks</div>
-            <div class="filter-chips">
-              <span class="filter-chip active"><span class="chip-icon blue">T1</span>Understanding</span>
-              <span class="filter-chip"><span class="chip-icon amber">T2</span>Recovery</span>
-              <span class="filter-chip"><span class="chip-icon green">T3</span>Planning</span>
-              <span class="filter-chip"><span class="chip-icon cyan">T4</span>Execution</span>
-              <span class="filter-chip"><span class="chip-icon red">T5</span>Repair</span>
-            </div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-title">Model Scale</div>
-            <div class="param-scale">
-              <div class="param-labels"><span>&lt; 10B</span><span>30B</span><span>70B</span><span>200B</span><span>&gt; 500B</span></div>
-              <div class="param-track"><span></span><span></span></div>
->>>>>>> Stashed changes
-            </div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-title">Agent Type</div>
-            <div class="filter-chips">
-              <span class="filter-chip">Human Expert</span>
-              <span class="filter-chip">Tool Agent</span>
-              <span class="filter-chip">Model-only</span>
-              <span class="filter-chip">Open-source</span>
-            </div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-title">Backends</div>
-            <div class="filter-chips">
-              <span class="filter-chip"><span class="chip-icon blue">O</span>OCP</span>
-              <span class="filter-chip"><span class="chip-icon amber">M</span>MILP</span>
-              <span class="filter-chip"><span class="chip-icon green">S</span>SAT</span>
-              <span class="filter-chip"><span class="chip-icon cyan">C</span>CP</span>
-              <span class="filter-chip">+ 4</span>
-            </div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-title">Libraries</div>
-            <div class="filter-chips">
-              <span class="filter-chip">Python</span>
-              <span class="filter-chip">SageMath</span>
-              <span class="filter-chip">Z3</span>
-              <span class="filter-chip">OR-Tools</span>
-              <span class="filter-chip">NumPy</span>
-              <span class="filter-chip">+ 6</span>
-            </div>
-          </div>
-          <div class="filter-group">
-            <div class="filter-title">Metrics</div>
-            <div class="filter-chips">
-              <span class="filter-chip">Overall</span>
-              <span class="filter-chip">Pass^4</span>
-              <span class="filter-chip">Executable</span>
-              <span class="filter-chip">Repair</span>
-            </div>
-          </div>
-        </aside>
-        <div class="bench-results reveal">
-          <div class="results-head">
-            <div>
-              <div class="section-kicker">Leaderboards</div>
-              <h2 class="results-title">Models <span>15 evaluated systems</span></h2>
-            </div>
-            <div class="result-actions">
-              <div class="results-search"><span>⌕</span><span>Filter by model or task</span></div>
-              <span class="result-pill">Full benchmark</span>
-              <span class="result-pill">Sort: Overall</span>
-            </div>
-          </div>
-          <div class="result-list">
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon human">H</span><div><div class="result-name">Human Expert</div><div class="result-meta">reference baseline · 4x repeated runs</div><div class="result-tags"><span class="result-tag">expert</span><span class="result-tag">no model params</span></div></div></div>
-              <div class="result-score">82.7</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://openai.com/favicon.ico" alt="OpenAI"></span><div><div class="result-name">GPT-5.5 Agent</div><div class="result-meta">tool-enabled · OCP + Python + solver · T1 66.5 · T4 38.2 · T5 24.3</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">41.8</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.anthropic.com/favicon.ico" alt="Anthropic"></span><div><div class="result-name">Claude Opus 4.7 Agent</div><div class="result-meta">tool-enabled · OCP + Python + repair loop · T1 62.7 · T4 41.1 · T5 28.7</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">40.9</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></span><div><div class="result-name">Gemini 3.1 Pro Agent</div><div class="result-meta">tool-enabled · OCP + solver · T1 55.2 · T4 33.6 · T5 19.4</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">33.1</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.moonshot.cn/favicon.ico" alt="Kimi"></span><div><div class="result-name">Kimi K2.6 Agent</div><div class="result-meta">tool-enabled · OCP + Python · T1 58.6 · T4 31.4 · T5 17.8</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">31.7</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.deepseek.com/favicon.ico" alt="DeepSeek"></span><div><div class="result-name">DeepSeek-V4 Agent</div><div class="result-meta">tool-enabled · OCP + Python · T1 51.7 · T4 10.3 · T5 7.9</div><div class="result-tags"><span class="result-tag open">open weights</span><span class="result-tag">MoE</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">24.6</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://openai.com/favicon.ico" alt="OpenAI"></span><div><div class="result-name">GPT-5.5 Base</div><div class="result-meta">model-only · no external solver · T1 59.8 · T4 12.4 · T5 8.6</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag base">base LLM</span></div></div></div>
-              <div class="result-score">23.9</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.anthropic.com/favicon.ico" alt="Anthropic"></span><div><div class="result-name">Claude Opus 4.7 Base</div><div class="result-meta">model-only · no executable backend · T1 57.2 · T4 11.8 · T5 9.1</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag base">base LLM</span></div></div></div>
-              <div class="result-score">23.4</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></span><div><div class="result-name">Gemini 3.1 Pro Base</div><div class="result-meta">model-only · no executable backend · T1 52.9 · T4 10.6 · T5 6.5</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag base">base LLM</span></div></div></div>
-              <div class="result-score">21.6</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.deepseek.com/favicon.ico" alt="DeepSeek"></span><div><div class="result-name">DeepSeek-V4 Base</div><div class="result-meta">model-only · no external solver · T1 48.5 · T4 7.6 · T5 4.8</div><div class="result-tags"><span class="result-tag open">open weights</span><span class="result-tag">MoE</span><span class="result-tag base">base LLM</span></div></div></div>
-              <div class="result-score">19.2</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://chatglm.cn/favicon.ico" alt="GLM"></span><div><div class="result-name">GLM-5.1 Agent</div><div class="result-meta">tool-enabled · Python + solver · T1 46.1 · T4 9.8 · T5 5.2</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">18.4</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://x.ai/favicon.ico" alt="xAI"></span><div><div class="result-name">Grok 4.20 Agent</div><div class="result-meta">tool-enabled · Python only · T1 44.7 · T4 8.2 · T5 4.9</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">17.6</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://qwenlm.github.io/favicon.ico" alt="Qwen"></span><div><div class="result-name">Qwen3.6-235B-A22B Agent</div><div class="result-meta">tool-enabled · active 22B / total 235B · T1 42.5 · T4 7.4 · T5 4.2</div><div class="result-tags"><span class="result-tag open">235B total</span><span class="result-tag">22B active</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">16.9</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://www.meta.com/favicon.ico" alt="Meta"></span><div><div class="result-name">Llama 4 Maverick Agent</div><div class="result-meta">tool-enabled · active 17B / total 400B · T1 39.8 · T4 6.1 · T5 3.6</div><div class="result-tags"><span class="result-tag open">400B total</span><span class="result-tag">17B active</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">15.7</div>
-            </a>
-            <a class="result-row" href="#analysis">
-              <div class="result-main"><span class="result-icon"><img src="https://mistral.ai/favicon.ico" alt="Mistral"></span><div><div class="result-name">Mistral Large Agent</div><div class="result-meta">tool-enabled · closed params · T1 38.4 · T4 5.9 · T5 3.1</div><div class="result-tags"><span class="result-tag closed">closed params</span><span class="result-tag agent">tool agent</span></div></div></div>
-              <div class="result-score">14.8</div>
-            </a>
-          </div>
-          <div class="task-strip">
-            <div class="task-mini"><strong>T1</strong><span>Primitive Understanding</span></div>
-            <div class="task-mini"><strong>T2</strong><span>Attack Recovery</span></div>
-            <div class="task-mini"><strong>T3</strong><span>Analysis Planning</span></div>
-            <div class="task-mini"><strong>T4</strong><span>Execution & Verification</span></div>
-            <div class="task-mini"><strong>T5</strong><span>Diagnosis & Repair</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="analysis">
+    <section class="section alt" id="platform">
       <div class="container">
         <div class="section-head reveal">
           <div>
-<<<<<<< Updated upstream
-            <div class="section-kicker">Leaderboard</div>
-            <h2 class="section-title">模型测评排行榜</h2>
+            <div class="section-kicker">Platform Structure</div>
+            <h2 class="section-title">从总榜进入各个功能页</h2>
           </div>
         </div>
-        <div class="leaderboard-shell reveal">
-          <table>
-            <thead>
-	              <tr><th>#</th><th>模型 / 智能体</th><th>总体分</th><th>T1 理解</th><th>T2 还原</th><th>T3 规划</th><th>T4 实现</th><th>T5 修复</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="rank">1</td>
-                <td><div class="model-cell"><div class="model-icon human"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><div><div class="model-name">Human Expert</div><div class="model-type">密码学专家基准</div></div></div></td>
-                <td><div class="score-wrap"><div class="bar"><div class="fill" style="--w:82.7%"></div></div><span class="score">82.7</span></div></td>
-                <td>91.4</td><td>85.2</td><td>86.1</td><td>79.6</td><td>75.8</td>
-              </tr>
-              <tr>
-                <td class="rank">2</td>
-                <td><div class="model-cell"><div class="model-icon"><img src="https://openai.com/favicon.ico" alt="OpenAI"></div><div><div class="model-name">GPT-5.5 Agent</div><div class="model-type">OpenAI 全工具智能体</div></div></div></td>
-                <td><div class="score-wrap"><div class="bar"><div class="fill" style="--w:41.8%"></div></div><span class="score">41.8</span></div></td>
-                <td>66.5</td><td>49.1</td><td>43.7</td><td>38.2</td><td>24.3</td>
-              </tr>
-              <tr>
-                <td class="rank">3</td>
-                <td><div class="model-cell"><div class="model-icon"><img src="https://www.anthropic.com/favicon.ico" alt="Anthropic"></div><div><div class="model-name">Claude Opus 4.7 Agent</div><div class="model-type">Anthropic 全工具智能体</div></div></div></td>
-                <td><div class="score-wrap"><div class="bar"><div class="fill" style="--w:40.9%"></div></div><span class="score">40.9</span></div></td>
-                <td>62.7</td><td>46.8</td><td>39.5</td><td>41.1</td><td>28.7</td>
-              </tr>
-              <tr>
-                <td class="rank">4</td>
-                <td><div class="model-cell"><div class="model-icon"><img src="https://www.google.com/favicon.ico" alt="Google"></div><div><div class="model-name">Gemini 3.1 Pro Agent</div><div class="model-type">Google 工具辅助智能体</div></div></div></td>
-                <td><div class="score-wrap"><div class="bar"><div class="fill" style="--w:33.1%"></div></div><span class="score">33.1</span></div></td>
-                <td>55.2</td><td>39.4</td><td>32.8</td><td>33.6</td><td>19.4</td>
-              </tr>
-              <tr>
-                <td class="rank">5</td>
-                <td><div class="model-cell"><div class="model-icon"><img src="https://www.deepseek.com/favicon.ico" alt="DeepSeek"></div><div><div class="model-name">DeepSeek-V4 Agent</div><div class="model-type">开源前沿智能体</div></div></div></td>
-                <td><div class="score-wrap"><div class="bar"><div class="fill" style="--w:24.6%"></div></div><span class="score">24.6</span></div></td>
-                <td>51.7</td><td>32.6</td><td>29.1</td><td>10.3</td><td>7.9</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="reports-layout reveal">
+          <a class="report-panel" href="models.html">
+            <div class="report-head"><div><h3>Models</h3><span>查看所有被测大模型与智能体，按总分、任务、工具形态筛选。</span></div><div class="compare-mode">leaderboard</div></div>
+          </a>
+          <a class="report-panel" href="sc-track.html">
+            <div class="report-head"><div><h3>SC Track</h3><span>CryptoBench 的对称密码分析分支，包含当前启用的五类任务。</span></div><div class="compare-mode">track</div></div>
+          </a>
+          <a class="report-panel" href="compare.html">
+            <div class="report-head"><div><h3>Compare</h3><span>比较纯大模型、工具增强智能体和不同模型的分项表现。</span></div><div class="compare-mode">delta</div></div>
+          </a>
+          <a class="report-panel" href="evaluation.html">
+            <div class="report-head"><div><h3>Evaluation</h3><span>选择模型 API、标准环境或外部提交方式，启动可复现实验。</span></div><div class="compare-mode">run</div></div>
+          </a>
+          <a class="report-panel" href="reports.html">
+            <div class="report-head"><div><h3>Reports</h3><span>查看每次评测的分数、日志、验证器输出和可下载产物。</span></div><div class="compare-mode">artifacts</div></div>
+          </a>
+          <a class="report-panel" href="analysis.html">
+            <div class="report-head"><div><h3>Analysis</h3><span>观察模型在理解、规划、实现、验证和修复上的系统性问题。</span></div><div class="compare-mode">insights</div></div>
+          </a>
         </div>
       </div>
     </section>
-
-    <section class="section alt" id="analysis">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-=======
->>>>>>> Stashed changes
-            <div class="section-kicker">Analysis Framework</div>
-            <h2 class="section-title">核心分析视角</h2>
-          </div>
-        </div>
-        <div class="analysis-grid">
-          <div class="chart-panel reveal"><canvas id="radarChart" width="500" height="500"></canvas></div>
-          <div class="legend-panel reveal">
-            <div class="legend-list">
-              <div class="legend-item active" data-model="0"><span class="legend-swatch" style="--c:#5f96ff"></span><span class="legend-label">GPT-5.5 Agent</span><span class="legend-score">41.8</span></div>
-              <div class="legend-item" data-model="1"><span class="legend-swatch" style="--c:#9be7c1"></span><span class="legend-label">Claude Opus 4.7 Agent</span><span class="legend-score">40.9</span></div>
-              <div class="legend-item" data-model="2"><span class="legend-swatch" style="--c:#f5c16c"></span><span class="legend-label">Gemini 3.1 Pro Agent</span><span class="legend-score">33.1</span></div>
-              <div class="legend-item" data-model="3"><span class="legend-swatch" style="--c:#f59d9d"></span><span class="legend-label">DeepSeek-V4 Agent</span><span class="legend-score">24.6</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="problem-grid reveal">
-          <div class="problem-card"><div class="problem-title">实现能力断崖</div><div class="problem-desc">模型在 T4/T5 上显著掉分，说明把分析计划转化为可执行工件并完成失败修复仍是主要瓶颈。</div></div>
-          <div class="problem-card"><div class="problem-title">重复运行不稳定</div><div class="problem-desc">同一任务多次运行可能出现不同结果，pass^4 用于观察稳定成功率。</div></div>
-          <div class="problem-card"><div class="problem-title">证据边界不足</div><div class="problem-desc">部分提交能给出结论，但缺少可追溯日志、solver status 或 oracle 证据。</div></div>
-          <div class="problem-card"><div class="problem-title">失败修复偏弱</div><div class="problem-desc">诊断日志、定位根因并保持语义不变的修复能力仍弱于理解与规划。</div></div>
-        </div>
-      </div>
-    </section>
-
   </main>
-
   <footer class="footer">
     <div class="container footer-inner">
-      <div>CryptoBench-SC · 对称密码分析智能体基准</div>
+      <div>CryptoBench · Cryptanalysis Benchmark Platform · NSS Lab</div>
       <ul class="footer-links">
-        <li><a href="#tasks">Leaderboards</a></li>
-        <li><a href="#analysis">分析</a></li>
+        <li><a href="models.html">Leaderboards</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="evaluation.html">测评方式</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="analysis.html">分析</a></li>
       </ul>
     </div>
   </footer>
@@ -2628,5 +2951,6 @@ if (navToggle && mobileNav) {
   draw(1);
 })();
 </script>
+<script src="api-client.js"></script>
 </body>
 </html>
